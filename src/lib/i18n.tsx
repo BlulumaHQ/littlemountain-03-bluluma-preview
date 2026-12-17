@@ -39,7 +39,7 @@ const translations: Record<string, Partial<Record<Lang, string>>> = {
 
   // Welcome
   'welcome.title': { en: 'Welcome to Little Mountain Dental Centre', zh: '歡迎來到小山牙科中心', ja: 'リトルマウンテン歯科へようこそ' },
-  'welcome.text': { en: 'Welcome to Little Mountain Dental Centre. Our friendly team is committed to providing you with the highest level of professional services and personalized care in a warm and welcoming environment. We believe that building strong relationship with our patients is the key to exceptional dental care, and we look forward to knowing you and your unique needs. Thank you for choosing Little Mountain Dental in achieving your optimal oral health.', zh: '歡迎來到小山牙科中心。我們友善的團隊致力於在溫馨友好的環境中為您提供最高水平的專業服務和個性化護理。我們相信與患者建立牢固的關係是卓越牙科護理的關鍵，我們期待了解您和您的獨特需求。感謝您選擇小山牙科來實現您的最佳口腔健康。', ja: 'リトルマウンテン歯科へようこそ。落ち着いた雰囲気の中で、患者さま一人ひとりに合わせた丁寧な診療を心がけています。お口の状態やご希望をしっかりと伺い、安心して通っていただける医院を目指しています。長くお付き合いできる「かかりつけ歯科」として、皆さまのお越しをお待ちしております。' },
+  'welcome.text': { en: 'Little Mountain Dental Centre is a family dental clinic at 620 East Broadway in Vancouver that welcomes new patients and accepts the Canadian Dental Care Plan (CDCP). Our friendly team is committed to providing you with the highest level of professional services and personalized care in a warm and welcoming environment. We believe that building strong relationship with our patients is the key to exceptional dental care, and we look forward to knowing you and your unique needs. Thank you for choosing Little Mountain Dental in achieving your optimal oral health.', zh: '小山牙科中心是位於溫哥華 620 East Broadway 的家庭牙科診所，歡迎新病患，並接受加拿大牙科保障計劃（CDCP）。我們友善的團隊致力於在溫馨友好的環境中為您提供最高水平的專業服務和個性化護理。我們相信與患者建立牢固的關係是卓越牙科護理的關鍵，我們期待了解您和您的獨特需求。感謝您選擇小山牙科來實現您的最佳口腔健康。', ja: 'リトルマウンテン歯科へようこそ。落ち着いた雰囲気の中で、患者さま一人ひとりに合わせた丁寧な診療を心がけています。お口の状態やご希望をしっかりと伺い、安心して通っていただける医院を目指しています。長くお付き合いできる「かかりつけ歯科」として、皆さまのお越しをお待ちしております。' },
 
   // Team
   'team.title': { en: 'Our Dedicated Dentists', zh: '我們的專業牙醫', ja: '歯科医師のご紹介' },
@@ -107,6 +107,8 @@ const translations: Record<string, Partial<Record<Lang, string>>> = {
   'cdcp.bullet2': { en: 'Children may qualify for both CDCP & Healthy Kids benefits', zh: '兒童可能同時符合 CDCP 與 Healthy Kids 福利', ja: 'お子様の保険（CDCP・各種補助制度）にも対応' },
   'cdcp.bullet3': { en: 'We clearly explain any out-of-pocket costs upfront', zh: '提前清楚說明任何自付費用', ja: '治療前に自己負担額をご説明' },
   'cdcp.bullet4': { en: 'Simple online booking — no phone calls required', zh: '輕鬆線上預約，無需打電話', ja: 'オンラインで簡単に予約可能' },
+  'cdcp.faqQ': { en: 'Does Little Mountain Dental Centre accept CDCP?', zh: '小山牙科中心接受 CDCP 嗎？', ja: 'リトルマウンテン歯科はCDCPに対応していますか？' },
+  'cdcp.faqA': { en: 'Yes. Little Mountain Dental Centre at 620 East Broadway in Vancouver welcomes patients covered by the Canadian Dental Care Plan (CDCP). We help verify your coverage before treatment and explain any co-pay upfront.', zh: '是的。位於溫哥華 620 East Broadway 的小山牙科中心歡迎持有加拿大牙科保障計劃（CDCP）的病患。我們會在治療前協助核實您的保障，並提前說明任何自付額。', ja: 'はい。バンクーバー620 East Broadwayのリトルマウンテン歯科は、カナダ歯科ケアプラン（CDCP）の対象となる患者さまを受け入れています。治療前に保険内容を確認し、自己負担があれば事前にご説明します。' },
   'cdcp.faqTitle': { en: 'Quick answers', zh: '常見疑問', ja: 'よくあるご質問' },
 
   // FAQ (mini, on homepage) — high-conversion, non-CDCP, max 5 Qs

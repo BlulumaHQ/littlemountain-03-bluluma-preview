@@ -45,6 +45,14 @@ const CdcpSection = () => {
         {/* Mini FAQ */}
         <div className="bg-background rounded-lg border border-border/60 px-5 md:px-6 mb-10">
           <Accordion type="single" collapsible>
+            <AccordionItem value="cdcp" className="last:border-b-0">
+              <AccordionTrigger className="text-left font-heading text-base md:text-lg font-medium">
+                {t('cdcp.faqQ')}
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed">
+                {t('cdcp.faqA')}
+              </AccordionContent>
+            </AccordionItem>
             {faqKeys.map((key) => (
               <AccordionItem key={key} value={key} className="last:border-b-0">
                 <AccordionTrigger className="text-left font-heading text-base md:text-lg font-medium">
