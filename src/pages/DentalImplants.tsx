@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { BOOKING_URL } from '@/lib/booking';
+import { alternateLinks, canonicalUrl, htmlLang } from '@/lib/localeHead';
 import implantsImg from '@/assets/services/dental-implant-model-and-instruments.webp';
 
 const PHONE_DISPLAY = '(604) 879-5612';
@@ -745,7 +746,7 @@ const DentalImplants = () => {
   const p = <T,>(v: { en: T; zh: T }): T => pick<T>(L, v);
 
   const meta = seo[L];
-  const canonical = `${SITE_URL}${PATH}`;
+  const canonical = canonicalUrl(lang, PATH);
 
   const faqItems = faq[L];
 
@@ -763,8 +764,8 @@ const DentalImplants = () => {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: p({ en: 'Home', zh: '首頁' }), item: SITE_URL + '/' },
-      { '@type': 'ListItem', position: 2, name: p({ en: 'Services', zh: '我們的服務' }), item: SITE_URL + '/services' },
+      { '@type': 'ListItem', position: 1, name: p({ en: 'Home', zh: '首頁' }), item: canonicalUrl(lang, '/') },
+      { '@type': 'ListItem', position: 2, name: p({ en: 'Services', zh: '我們的服務' }), item: canonicalUrl(lang, '/services') },
       { '@type': 'ListItem', position: 3, name: p({ en: 'Dental Implants', zh: '人工植牙' }), item: canonical },
     ],
   };
@@ -800,7 +801,7 @@ const DentalImplants = () => {
   return (
     <>
       <Helmet>
-        <html lang={L === 'zh' ? 'zh-Hant' : 'en'} />
+        <html lang={htmlLang(lang)} />
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
         <link rel="canonical" href={canonical} />
@@ -811,9 +812,7 @@ const DentalImplants = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
-        <link rel="alternate" hrefLang="en" href={canonical} />
-        <link rel="alternate" hrefLang="zh-Hant" href={canonical} />
-        <link rel="alternate" hrefLang="x-default" href={canonical} />
+        {alternateLinks(PATH)}
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
         <script type="application/ld+json">{JSON.stringify(dentistLd)}</script>
         <script type="application/ld+json">{JSON.stringify(personLd)}</script>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { ZH_PREFIX } from '@/lib/locale';
 
 /**
  * Client-side redirect helper for SEO/legacy URLs.
@@ -22,10 +23,11 @@ export default RedirectTo;
 export const NormalizePath = () => {
   const location = useLocation();
   useEffect(() => {
-    const { pathname, search, hash } = location;
+    // window.location keeps the /zh-tw prefix that the router's pathname leaves out.
+    const { pathname, search, hash } = window.location;
     let next = pathname;
     // strip trailing slash (except root)
-    if (next.length > 1 && next.endsWith('/')) next = next.replace(/\/+$/, '');
+    if (next.length > 1 && next.endsWith('/') && next !== `${ZH_PREFIX}/`) next = next.replace(/\/+$/, '');
     // lowercase
     if (next !== next.toLowerCase()) next = next.toLowerCase();
     if (next !== pathname) {

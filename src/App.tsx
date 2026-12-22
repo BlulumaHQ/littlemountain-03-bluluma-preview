@@ -4,7 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import type { ReactNode } from "react";
 import { I18nProvider } from "@/lib/i18n";
+import { ZH_PREFIX, isZhPath } from "@/lib/locale";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyBookNow from "@/components/StickyBookNow";
@@ -21,46 +23,62 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+interface ShellProps {
+  serverLang?: 'en' | 'zh';
+  helmetContext?: object;
+  router: (children: ReactNode) => ReactNode;
+}
+
+export const AppShell = ({ serverLang, helmetContext, router }: ShellProps) => (
   <QueryClientProvider client={queryClient}>
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <TooltipProvider>
-        <I18nProvider>
+        <I18nProvider serverLang={serverLang}>
           <Toaster />
           <Sonner />
-          <BrowserRouter>
-            <NormalizePath />
-            <LoadingScreen />
-            <RouteScrollToTop />
-            <Header />
-            <main className="min-h-screen">
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/services/dental-implants" element={<DentalImplants />} />
-                <Route path="/faq" element={<Faq />} />
-                <Route path="/insights" element={<Insights />} />
-                <Route path="/insights/:slug" element={<InsightArticle />} />
+          {router(
+            <>
+              <NormalizePath />
+              <LoadingScreen />
+              <RouteScrollToTop />
+              <Header />
+              <main className="min-h-screen">
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route path="/services/dental-implants" element={<DentalImplants />} />
+                  <Route path="/faq" element={<Faq />} />
+                  <Route path="/insights" element={<Insights />} />
+                  <Route path="/insights/:slug" element={<InsightArticle />} />
 
-                {/* SEO redirects — clean canonical URLs land on the right place */}
-                <Route path="/home" element={<Navigate to="/" replace />} />
-                <Route path="/index" element={<Navigate to="/" replace />} />
-                <Route path="/index.html" element={<Navigate to="/" replace />} />
-                <Route path="/our-office" element={<Navigate to="/#welcome-section" replace />} />
-                <Route path="/our-team" element={<Navigate to="/#our-team" replace />} />
-                <Route path="/contact" element={<Navigate to="/#contact-section" replace />} />
-                <Route path="/contact-us" element={<Navigate to="/#contact-section" replace />} />
+                  {/* SEO redirects — clean canonical URLs land on the right place */}
+                  <Route path="/home" element={<Navigate to="/" replace />} />
+                  <Route path="/index" element={<Navigate to="/" replace />} />
+                  <Route path="/index.html" element={<Navigate to="/" replace />} />
+                  <Route path="/our-office" element={<Navigate to="/#welcome-section" replace />} />
+                  <Route path="/our-team" element={<Navigate to="/#our-team" replace />} />
+                  <Route path="/contact" element={<Navigate to="/#contact-section" replace />} />
+                  <Route path="/contact-us" element={<Navigate to="/#contact-section" replace />} />
 
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
-            <Footer />
-            <StickyBookNow />
-          </BrowserRouter>
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+              <Footer />
+              <StickyBookNow />
+            </>,
+          )}
         </I18nProvider>
       </TooltipProvider>
     </HelmetProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <AppShell
+    router={(children) => (
+      <BrowserRouter basename={isZhPath(window.location.pathname) ? ZH_PREFIX : '/'}>{children}</BrowserRouter>
+    )}
+  />
 );
 
 export default App;
