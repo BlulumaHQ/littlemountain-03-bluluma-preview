@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useHref, useLocation, useNavigate } from 'react-router-dom';
 import { Instagram, Facebook } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import logoWhite from '@/assets/logo-white.svg';
@@ -74,6 +74,8 @@ const Footer = () => {
     }
   };
 
+  const root = useHref('/').replace(/\/$/, '');
+
   const links = [
     { label: t('nav.home'), to: '/', onClick: undefined },
     { label: t('nav.office'), to: '/#welcome-section', onClick: handleWelcomeClick },
@@ -122,7 +124,7 @@ const Footer = () => {
             {links.map((link, i) => (
               <span key={link.to} className="flex items-center gap-x-3">
                 {link.onClick ? (
-                  <a href={link.to} onClick={link.onClick} className="hover:text-primary-foreground transition-colors">
+                  <a href={root + link.to} onClick={link.onClick} className="hover:text-primary-foreground transition-colors">
                     {link.label}
                   </a>
                 ) : (
@@ -197,7 +199,7 @@ const Footer = () => {
                 <li key={link.to}>
                   {link.onClick ? (
                     <a
-                      href={link.to}
+                      href={root + link.to}
                       onClick={link.onClick}
                       className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors cursor-pointer"
                     >

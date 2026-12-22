@@ -1,8 +1,9 @@
 import { createContext, useContext, useState, ReactNode } from 'react';
+import { isZhPath, otherLocaleHref } from '@/lib/locale';
 
 type Lang = 'en' | 'zh' | 'ja';
 
-const translations: Record<string, Partial<Record<Lang, string>>> = {
+export const translations: Record<string, Partial<Record<Lang, string>>> = {
   // Nav
   'nav.home': { en: 'Home', zh: '首頁', ja: 'ホーム' },
   'nav.office': { en: 'Our Office', zh: '我們的診所', ja: '医院案内' },
@@ -266,17 +267,23 @@ const I18nContext = createContext<I18nContextType>({
   t: (key) => key,
 });
 
-const isLang = (v: unknown): v is Lang => v === 'en' || v === 'zh' || v === 'ja';
+// Chinese is decided by the URL (/zh-tw/...). English URLs can also be read in Japanese.
+const initialLang = (): Lang => {
+  if (isZhPath(window.location.pathname)) return 'zh';
+  return localStorage.getItem('lm-lang') === 'ja' ? 'ja' : 'en';
+};
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const saved = localStorage.getItem('lm-lang');
-    return isLang(saved) ? saved : 'en';
-  });
+/** URL of the current page in the given language. */
+export const langHref = (l: Lang, pathname: string, search = '', hash = '') =>
+  otherLocaleHref(l === 'zh', pathname, search, hash);
 
+export function I18nProvider({ children, serverLang }: { children: ReactNode; serverLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => serverLang ?? initialLang());
+
+  // Switching between English and Japanese happens in place; to or from Chinese is a page load.
   const setLang = (l: Lang) => {
-    setLangState(l);
     localStorage.setItem('lm-lang', l);
+    if (l !== 'zh' && lang !== 'zh') setLangState(l);
   };
 
   const t = (key: string): string => {

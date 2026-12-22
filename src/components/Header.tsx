@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone, Globe, ChevronDown } from 'lucide-react';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, langHref } from '@/lib/i18n';
+import { htmlLang } from '@/lib/localeHead';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -81,15 +82,19 @@ const Header = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[140px] z-[60]">
         {otherLangs.map((l) => (
-          <DropdownMenuItem
-            key={l}
-            onClick={() => {
-              setLang(l);
-              onSelect?.();
-            }}
-            className="cursor-pointer"
-          >
-            {LANG_LABELS[l]}
+          <DropdownMenuItem key={l} asChild className="cursor-pointer">
+            <a
+              href={langHref(l, location.pathname, location.search, location.hash)}
+              hrefLang={htmlLang(l)}
+              onClick={(e) => {
+                // English and Japanese share a URL, so no page load is needed between them.
+                if (l !== 'zh' && currentLang !== 'zh') e.preventDefault();
+                setLang(l);
+                onSelect?.();
+              }}
+            >
+              {LANG_LABELS[l]}
+            </a>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

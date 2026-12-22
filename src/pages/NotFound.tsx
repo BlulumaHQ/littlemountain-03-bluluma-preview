@@ -15,6 +15,7 @@ const NotFound = () => {
         title="Page Not Found | Little Mountain Dental Centre"
         description="The page you're looking for may have moved or no longer exists. Return to Little Mountain Dental Centre's homepage."
         canonicalPath="/"
+        noindex
       />
       <section className="min-h-[70vh] flex items-center justify-center bg-brand-cream">
         <div className="container-site max-w-xl text-center py-20">
