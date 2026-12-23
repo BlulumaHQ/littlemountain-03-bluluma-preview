@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '@/lib/i18n';
 import heroVideo from '@/assets/hero-video.mp4';
+import heroPoster from '@/assets/hero-video-poster.webp';
 import heroMobile from '@/assets/clinic-library-mobile-hero.webp';
 import { useState, useEffect } from 'react';
 
@@ -52,6 +53,7 @@ const HeroSection = () => {
         />
       ) : (
         <video
+          poster={heroPoster}
           autoPlay
           loop
           muted
