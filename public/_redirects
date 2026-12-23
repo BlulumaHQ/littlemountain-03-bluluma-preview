@@ -1,1 +1,8 @@
-/*    /app.html   200
+/home                /                          301
+/index               /                          301
+/our-office          /#welcome-section          301
+/our-team            /#our-team                 301
+/contact             /#contact-section          301
+/contact-us          /#contact-section          301
+/dental-implants     /services/dental-implants  301
+/*                   /app.html                  404
